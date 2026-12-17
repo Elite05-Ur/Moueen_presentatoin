@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" role="img" aria-labelledby="title desc">
+  <title id="title">Register sends output to a monitor or terminal</title>
+  <desc id="desc">Register A stores 8, then sends 8 to a monitor and terminal output.</desc>
+  <defs><linearGradient id="b" x1="0" x2="1"><stop stop-color="#1d70f5"/><stop offset="1" stop-color="#79baff"/></linearGradient><filter id="s"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-opacity=".16"/></filter></defs>
+  <rect x="20" y="35" width="240" height="170" rx="28" fill="url(#b)" filter="url(#s)"/>
+  <text x="140" y="82" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#fff">Register A</text>
+  <text x="140" y="158" text-anchor="middle" font-family="monospace" font-size="62" font-weight="800" fill="#fff">8</text>
+  <path d="M295 120h120" stroke="#3b8eff" stroke-width="9" stroke-linecap="round"/><path d="m395 95 32 25-32 25" fill="none" stroke="#3b8eff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="455" y="25" width="300" height="180" rx="20" fill="#22242a" stroke="#8dc3ff" stroke-width="7" filter="url(#s)"/>
+  <rect x="480" y="50" width="250" height="125" rx="10" fill="#08111f"/>
+  <text x="505" y="85" font-family="monospace" font-size="15" fill="#79baff">&gt; output:</text><text x="505" y="142" font-family="monospace" font-size="45" font-weight="800" fill="#fff">8</text>
+  <path d="M600 205v20M555 225h90" stroke="#63656d" stroke-width="8" stroke-linecap="round"/>
+  <path d="M785 120h75" stroke="#3b8eff" stroke-width="9" stroke-linecap="round"/><path d="m840 95 32 25-32 25" fill="none" stroke="#3b8eff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="875" y="75" width="65" height="90" rx="12" fill="#fff" stroke="#8dc3ff" stroke-width="3"/><text x="907" y="108" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#63656d">USER</text><text x="907" y="143" text-anchor="middle" font-family="monospace" font-size="24" font-weight="800" fill="#3b8eff">8</text>
+</svg>

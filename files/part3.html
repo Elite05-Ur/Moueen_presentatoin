@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Part 3 - Call Stack &amp; Memory Frames</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body data-next="part4.html" data-name="Ashir Muneer">
+    <div class="deck">
+      <main class="stage">
+        <section class="pg">
+          <span class="kicker fx">Part 03 · Memory &amp; Functions</span>
+          <h1 class="fx">Call Stack &amp; <span class="hl mint">Memory Frames</span></h1>
+          <p class="who fx">Presented by Abdul Rahman</p>
+          <span class="pill-dark fx"><i></i>%esp 0x100 · grows downward</span>
+        </section>
+
+        <section class="pg">
+          <h2 class="fx">Where does everything <span class="hl">live?</span></h2>
+          <p class="hint fx">RAM is organized from high addresses (top) to low addresses (bottom). Click any region to see its job.</p>
+          <div class="chips col fx" id="mmap"></div>
+          <p class="msg fx">Hover or click a region</p>
+        </section>
+
+        <section class="pg">
+          <h2 class="fx">Push &amp; pop, <span class="hl coral">4 bytes at a time</span></h2>
+          <p class="hint fx">Each push subtracts 4 from %esp and drops a 32-bit word on top; each pop adds 4 back.</p>
+          <div class="stackwrap fx">
+            <div class="stack" id="sv"></div>
+            <div class="surface"><small>%esp (stack top)</small><div class="esp" id="esp1">0x100</div></div>
+          </div>
+          <div class="row fx"><button class="btn pri" id="push">pushl (-4 bytes)</button><button class="btn" id="pop">popl (+4 bytes)</button></div>
+          <p class="msg fx">Press pushl or popl to watch %esp move</p>
+        </section>
+
+        <section class="pg">
+          <h2 class="fx">Every call pushes a <span class="hl">frame</span></h2>
+          <p class="hint fx">Each active function gets its own stack frame holding its return address, saved %ebp, and local variables.</p>
+          <div class="stackwrap fx">
+            <div class="stack" id="stack"></div>
+            <div class="surface"><small>%esp</small><div class="esp" id="esp">0x100</div></div>
+          </div>
+          <div class="row fx"><button class="btn pri" id="call">Call function</button><button class="btn" id="ret">Return</button></div>
+          <p class="msg fx">Press Call function to push main() → sum() → add()</p>
+        </section>
+
+        <section class="pg">
+          <h2 class="fx">Inside <span class="hl mint">one frame</span></h2>
+          <p class="hint fx">%ebp stays fixed as the frame anchor so arguments (+8, +12) and locals (-4) never shift even when %esp moves.</p>
+          <div class="chips col fx" id="anat"></div>
+          <p class="msg fx">Hover or click a slot</p>
+        </section>
+
+        <section class="pg">
+          <h2 class="fx">Walkthrough: <span class="hl">sum(3, 4)</span></h2>
+          <p class="hint fx">Step through a real function call and watch the <span class="hl coral">esp</span> and <span class="hl">ebp</span> badges track the frame.</p>
+          <div class="simgrid fx">
+            <ul class="prog surface" id="wk">
+              <li>pushl $4</li><li>pushl $3</li><li>call sum</li><li>pushl %ebp</li><li>rrmovl %esp, %ebp</li><li>popl %ebp</li><li>ret</li>
+            </ul>
+            <div class="sidebox">
+              <div class="stack" id="wsv"></div>
+              <div class="flags surface"><span>%esp <b id="w-esp">0x100</b></span><span>%ebp <b id="w-ebp">0x120</b></span><span>%eax <b id="w-eax">?</b></span></div>
+            </div>
+          </div>
+          <div class="row fx"><button class="btn pri" id="wnext">Next step</button><button class="btn" id="wrst">Reset</button></div>
+          <p class="msg fx"></p>
+        </section>
+      </main>
+    </div>
+    <script src="./app.js"></script><script src="./parts.js"></script>
+  </body>
+</html>

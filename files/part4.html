@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Part 4 - Sequential Y86 &amp; Live Trace</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body data-next="../index.html" data-name="Cover">
+    <div class="deck">
+      <main class="stage">
+        <section class="pg">
+          <span class="kicker fx">Part 04 · Full Processor</span>
+          <h1 class="fx">Sequential Y86 &amp; <span class="hl">Live Trace</span></h1>
+          <p class="who fx">Presented by Ashir Muneer</p>
+          <span class="pill-dark fx"><i></i>6 stages · 1 instruction at a time</span>
+        </section>
+
+        <section class="pg">
+          <h2 class="fx">Six stages, <span class="hl">one instruction at a time</span></h2>
+          <p class="hint fx">In Sequential Y86 (SEQ), one instruction travels through all 6 stages before the next instruction begins.</p>
+          <div class="chips fx" id="seq"></div>
+          <svg class="diag fx" viewBox="0 0 800 50">
+            <path class="wave hot" d="M10 25 C100 2 150 48 250 25 S400 2 500 25 S650 48 790 25" />
+          </svg>
+          <div class="row fx"><button class="btn pri" id="flow">Run the flow</button></div>
+          <p class="msg fx">Hover, click or press Run the flow</p>
+        </section>
+
+        <section class="pg">
+          <h2 class="fx">Same stages, <span class="hl coral">different work</span></h2>
+          <p class="hint fx">Every instruction visits the same 6 stages, skipping stages it does not need. Pick one to compare.</p>
+          <div class="row fx">
+            <button class="btn on" data-t="irmovl">irmovl</button>
+            <button class="btn" data-t="addl">addl</button>
+            <button class="btn" data-t="pushl">pushl</button>
+            <button class="btn" data-t="call">call</button>
+          </div>
+          <div class="trace surface fx" id="tr">
+            <p><b>Fetch</b><span></span></p>
+            <p><b>Decode</b><span></span></p>
+            <p><b>Execute</b><span></span></p>
+            <p><b>Memory</b><span></span></p>
+            <p><b>Write-back</b><span></span></p>
+            <p><b>PC update</b><span></span></p>
+          </div>
+        </section>
+
+        <section class="pg">
+          <h2 class="fx">Watch the processor <span class="hl mint">run</span></h2>
+          <div class="stages fx" id="stg">
+            <span>Fetch</span><span>Decode</span><span>Execute</span><span>Memory</span><span>Write-back</span><span>PC update</span>
+          </div>
+          <div class="sim-readout fx" id="sim-detail">
+            Press Step or Play to trace the program stage by stage
+          </div>
+          <div class="simgrid fx">
+            <ul class="prog surface" id="prog">
+              <li><em>0x000</em>irmovl $3, %eax</li>
+              <li><em>0x006</em>irmovl $4, %ebx</li>
+              <li><em>0x00c</em>addl %ebx, %eax</li>
+              <li><em>0x00e</em>halt</li>
+            </ul>
+            <div class="sidebox">
+              <div class="regs">
+                <div class="reg surface" id="g-eax"><small>%eax</small><b id="v-eax">0</b></div>
+                <div class="reg surface" id="g-ecx"><small>%ecx</small><b id="v-ecx">0</b></div>
+                <div class="reg surface" id="g-edx"><small>%edx</small><b id="v-edx">0</b></div>
+                <div class="reg surface" id="g-ebx"><small>%ebx</small><b id="v-ebx">0</b></div>
+              </div>
+              <div class="flags surface">
+                PC <b id="pc">0x000</b> ZF <b id="v-ZF">0</b> SF <b id="v-SF">0</b> OF <b id="v-OF">0</b> STAT <b id="stat">AOK</b>
+              </div>
+              <div class="log well" id="log"></div>
+            </div>
+          </div>
+          <div class="row fx">
+            <button class="btn pri" id="stepb">Step</button>
+            <button class="btn coral" id="playb">Play</button>
+            <button class="btn" id="resetb">Reset</button>
+          </div>
+        </section>
+
+        <section class="pg">
+          <h1 class="fx">Fuel of every <span class="hl coral">great program</span></h1>
+          <div class="cupwrap fx">
+            <i class="bean float" style="left:-6%;top:18%"></i>
+            <i class="bean float" style="left:96%;top:6%;animation-delay:-2s"></i>
+            <i class="bean float" style="left:2%;top:72%;animation-delay:-4s"></i>
+            <i class="bean float" style="left:92%;top:68%;animation-delay:-1s"></i>
+            <i class="bean float" style="left:44%;top:-4%;animation-delay:-3s"></i>
+            <svg id="cup" viewBox="0 -50 300 350">
+              <defs>
+                <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f8f9fd" />
+                  <stop offset="1" stop-color="#dfe3f5" />
+                </linearGradient>
+                <clipPath id="cc">
+                  <path d="M55 105 H245 V150 C245 215 205 250 150 250 C95 250 55 215 55 150 Z" />
+                </clipPath>
+              </defs>
+              <path class="steam" d="M120 85 C100 60 140 40 120 15 S140 -25 120 -50" />
+              <path class="steam" style="animation-delay:-1.3s" d="M150 85 C130 60 170 40 150 15 S170 -25 150 -50" />
+              <path class="steam" style="animation-delay:-2.6s" d="M180 85 C160 60 200 40 180 15 S200 -25 180 -50" />
+              <ellipse cx="150" cy="262" rx="120" ry="16" fill="#141517" opacity=".12" />
+              <path d="M245 125 C305 125 305 205 238 205" fill="none" stroke="url(#cg)" stroke-width="14" stroke-linecap="round" />
+              <path d="M55 105 H245 V150 C245 215 205 250 150 250 C95 250 55 215 55 150 Z" fill="url(#cg)" />
+              <g clip-path="url(#cc)">
+                <rect class="liq" x="50" y="105" width="200" height="150" fill="#7a4421" />
+              </g>
+              <g class="surf">
+                <ellipse cx="150" cy="105" rx="95" ry="14" fill="#8a5126" />
+                <ellipse cx="150" cy="105" rx="62" ry="8" fill="#c99a6b" />
+              </g>
+            </svg>
+          </div>
+          <div class="chips fx" id="cof"></div>
+          <p class="msg fx">Our Y86 ran cleanly. Now it is time to fuel the winners.</p>
+        </section>
+
+        <section class="pg">
+          <h1 class="fx">Rate our work, <span class="hl">Sir</span></h1>
+          <div class="stars fx" id="stars"></div>
+          <p class="msg fx">Pick a star. The last star is a special bonus.</p>
+          <div class="board surface" id="board">
+            <small>Your rating</small>
+            <b><span id="sc">0</span> / 10</b>
+            <p id="bl"></p>
+            <div class="row">
+              <button class="btn" id="rrst">Reset</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="boom" id="boom">
+      <div id="boomcup"></div>
+      <h1 id="boomt"></h1>
+      <p class="msg" id="boomm"></p>
+      <button class="btn pri" id="boomx">Close</button>
+    </div>
+
+    <script src="./app.js"></script><script src="./parts.js"></script>
+  </body>
+</html>

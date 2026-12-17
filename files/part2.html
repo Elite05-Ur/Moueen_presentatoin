@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Part 2 - Fetch, Decode &amp; Simple Math (ALU)</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body data-next="part3.html" data-name="Abdul Rahman">
+    <div class="deck">
+      <main class="stage">
+        <section class="pg">
+          <span class="kicker fx">Part 02 · How the CPU Thinks</span>
+          <h1 class="fx">The CPU's <span class="hl">Number Game</span></h1>
+          <p class="who fx">Presented by Moueen Udin</p>
+          <span class="pill-dark fx"><i></i>Read → Pick → Add → Keep</span>
+        </section>
+
+        <section class="pg">
+          <h2 class="fx">How the CPU runs <span class="hl">5 + 3</span></h2>
+          <p class="hint fx">The four real CPU steps: fetch the instruction, decode the registers, calculate, and save.</p>
+          <div class="cpu-flow fx" id="p2-flow">
+            <div class="flow-card" id="fc-0">
+              <div class="flow-num">01</div>
+              <h3>Fetch</h3>
+              <small>Bring instruction from RAM</small>
+              <div class="flow-val">ADD 5 + 3</div>
+            </div>
+            <div class="flow-beam" id="fb-0"></div>
+            <div class="flow-card" id="fc-1">
+              <div class="flow-num">02</div>
+              <h3>Decode</h3>
+              <small>Read register inputs</small>
+              <div class="flow-val">Reg A = 5, Reg B = 3</div>
+            </div>
+            <div class="flow-beam" id="fb-1"></div>
+            <div class="flow-card" id="fc-2">
+              <div class="flow-num">03</div>
+              <h3>Execute (ALU)</h3>
+              <small>ALU calculates</small>
+              <div class="flow-val">5 + 3 = 8</div>
+            </div>
+            <div class="flow-beam" id="fb-2"></div>
+            <div class="flow-card" id="fc-3">
+              <div class="flow-num">04</div>
+              <h3>Write-back</h3>
+              <small>Save result in a register</small>
+              <div class="flow-val">Reg A ← 8</div>
+            </div>
+          </div>
+          <div class="packet fx" id="pkt">Ready: press Play or Next Step</div>
+          <p class="stgtxt fx" id="stg">Every instruction follows these four steps in order.</p>
+          <div class="row fx"><button class="btn pri" id="run">Play Animation</button><button class="btn" id="runstep">Next Step</button></div>
+        </section>
+
+        <section class="pg">
+          <h2 class="fx">Where does the input go? <span class="hl">Into RAM first!</span></h2>
+          <p class="hint fx">The keyboard sends the numbers to memory. Then the CPU fetches the instruction that says what to do.</p>
+          <div class="memory-story fx">
+            <div class="story-asset input-asset"><div class="asset-icon">⌨</div><b>You type</b><strong>5 + 3</strong><small>keyboard input</small></div>
+            <div class="story-arrow">→</div>
+            <div class="story-asset ram-asset"><div class="asset-icon">▦</div><b>RAM</b><strong>5 + 3</strong><small>holds the task</small><span class="ram-pulse"></span></div>
+            <div class="story-arrow">→</div>
+            <div class="story-asset cpu-asset"><div class="asset-icon">CPU</div><b>CPU fetches</b><strong>ADD 5 + 3</strong><small>reads the instruction</small></div>
+          </div>
+          <div class="memory-caption fx"><span>1</span> Input is stored in RAM <span>2</span> CPU fetches the instruction <span>3</span> CPU decodes it</div>
+        </section>
+
+        <section class="pg">
+          <h2 class="fx">Inside the CPU: <span class="hl">registers + ALU</span></h2>
+          <p class="hint fx">Registers are tiny, fast boxes. The ALU is the calculator that uses the numbers inside them.</p>
+          <div class="cpu-closeup fx">
+            <div class="closeup-group register-group"><div class="closeup-title">Register boxes</div><div class="closeup-box"><small>Register A</small><b>5</b><span>first input</span></div><div class="closeup-box"><small>Register B</small><b>3</b><span>second input</span></div></div>
+            <div class="closeup-wire">→<small>inputs</small></div>
+            <div class="closeup-group alu-group"><div class="closeup-title">ALU</div><div class="alu-screen">5 + 3 = <b>8</b></div><span class="alu-label">calculator inside the CPU</span></div>
+            <div class="closeup-wire">→<small>result</small></div>
+            <div class="closeup-group result-group"><div class="closeup-title">Result register</div><div class="closeup-box result-box"><small>Register A</small><b>8</b><span>saved answer</span></div></div>
+          </div>
+          <div class="closeup-example fx"><b>Example:</b> Register A gives 5 + Register B gives 3 → ALU makes 8 → Register A stores 8.</div>
+        </section>
+
+        <section class="pg">
+          <h2 class="fx">Step 1: <span class="hl">Fetch from RAM</span></h2>
+          <p class="hint fx">Fetch means: the CPU brings one instruction from RAM so it can read it.</p>
+          <div class="fetch-map fx"><div class="mini-ram"><span>RAM</span><small>instructions waiting</small><div class="ram-lines"><b>1. Put 5 in Box A</b><b>2. Put 3 in Box B</b><b>3. Add 5 + 3</b></div></div><div class="fetch-arrow">→</div><div class="mini-cpu"><span>CPU</span><small>fetches one line</small><strong id="fetched-line">Ready to fetch</strong></div></div>
+          <div class="slot-strip fx" id="fslots">
+            <div class="slot-card pc"><small>RAM line #1</small><b>Put 5 in Box A</b></div>
+            <div class="slot-card"><small>RAM line #2</small><b>Put 3 in Box B</b></div>
+            <div class="slot-card"><small>RAM line #3</small><b>Add 5 + 3</b></div>
+          </div>
+          <div class="decode-grid fx" id="fdec">
+            <div class="dcard"><small>1. Action</small><b>?</b><span>what to do</span></div>
+            <div class="dcard"><small>2. Target</small><b>?</b><span>which box</span></div>
+            <div class="dcard"><small>3. Number</small><b>?</b><span>value used</span></div>
+          </div>
+          <div class="row fx"><button class="btn pri" id="fetchb">Fetch 1 Instruction</button></div>
+          <p class="msg fx">The CPU does not fetch the answer. It fetches the instruction first.</p>
+        </section>
+
+        <section class="pg">
+          <h2 class="fx">Step 2: <span class="hl">Open the boxes</span></h2>
+          <p class="hint fx">The CPU looks inside the boxes and takes out 5 and 3.</p>
+          <div class="register-lab fx">
+            <div class="register-bank">
+              <div class="asset-label">CPU number boxes</div>
+              <div class="reg surface" id="d-eax"><small>Box A</small><b>5</b></div>
+              <div class="reg surface" id="d-ebx"><small>Box B</small><b>3</b></div>
+              <div class="reg surface quiet" id="d-ecx"><small>Box C</small><b>10</b></div>
+              <div class="reg surface quiet" id="d-edx"><small>Box D</small><b>2</b></div>
+            </div>
+            <div class="data-arrow">→</div>
+            <div class="cpu-chip"><span class="chip-face">CPU</span><b>Pick!</b><small>numbers go to the math machine</small></div>
+            <div class="data-arrow">→</div>
+            <div class="register-bank output-bank">
+              <div class="asset-label">Numbers for the ALU</div>
+              <div class="reg well" id="d-a"><small>Number 1</small><b>?</b></div>
+              <div class="reg well" id="d-b"><small>Number 2</small><b>?</b></div>
+            </div>
+          </div>
+          <div class="row fx"><button class="btn pri" id="decb">Load Numbers</button></div>
+          <p class="msg fx">Click Load Numbers: 5 and 3 come out of the boxes.</p>
+        </section>
+
+        <section class="pg">
+          <h2 class="fx">Final step: <span class="hl">Show the output</span></h2>
+          <p class="hint fx">The register sends the saved answer to the monitor or terminal. The user can finally see 8.</p>
+          <img class="save-output-asset fx" src="./assets/register-to-terminal.svg" alt="Register A sends the saved answer 8 to a monitor or terminal" />
+          <div class="reg surface fx" id="pcbox"><small>Final output</small><b>Screen shows: 8</b></div>
+          <p class="msg fx">Register A → monitor/terminal → the user sees the answer 8.</p>
+        </section>
+      </main>
+    </div>
+    <script src="./app.js"></script><script src="./parts.js"></script>
+  </body>
+</html>

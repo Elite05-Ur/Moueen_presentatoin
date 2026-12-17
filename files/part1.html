@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Part 1 - Assembly &amp; Encoding</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body data-next="part2.html" data-name="Moueen Udin">
+    <div class="deck">
+      <main class="stage">
+        <section class="pg">
+          <span class="kicker fx">Part 01 · Layering &amp; Encoding</span>
+          <h1 class="fx">Assembly &amp; <span class="hl">Machine Code</span></h1>
+          <p class="who fx">Presented by Omaan Jallane</p>
+          <span class="pill-dark fx"><i></i>irmovl $3, %eax → 30 f0 03 00 00 00</span>
+        </section>
+
+        <section class="pg">
+          <h2 class="fx">Four layers between <span class="hl">you</span> and the electrons</h2>
+          <p class="hint fx">Humans think in formulas, while silicon only understands voltage pulses. Click a layer to inspect it.</p>
+          <div class="chips col fx" id="ladder"></div>
+          <p class="msg fx">Click any layer above</p>
+        </section>
+
+        <section class="pg">
+          <h2 class="fx">From code to <span class="hl coral">bytes</span></h2>
+          <p class="hint fx">The compiler translates logic into assembly; the assembler encodes assembly into raw bytes.</p>
+          <div class="pipe fx">
+            <div class="stage-box surface"><small>C code</small>sum = 3 + 4;</div>
+            <svg width="84" height="36" viewBox="0 0 100 40"><path class="wave" d="M2 20 C20 2 35 38 50 20 S80 2 94 20"/><path class="head" d="M86 12 L96 20 L86 28"/></svg>
+            <div class="stage-box surface"><small>Assembly</small>irmovl $3, %eax<br>irmovl $4, %ebx<br>addl %ebx, %eax</div>
+            <svg width="84" height="36" viewBox="0 0 100 40"><path class="wave" d="M2 20 C20 2 35 38 50 20 S80 2 94 20"/><path class="head" d="M86 12 L96 20 L86 28"/></svg>
+            <div class="stage-box surface"><small>Machine code</small>30 f0 03 00 00 00<br>30 f3 04 00 00 00<br>60 30</div>
+          </div>
+          <div class="row fx"><button class="btn pri" id="translate">Translate →</button></div>
+          <p class="msg fx"></p>
+        </section>
+
+        <section class="pg">
+          <h2 class="fx">Eight registers, <span class="hl">one ID each</span></h2>
+          <p class="hint fx">Registers are the CPU's 8 ultra-fast pockets. Each has a 1-hex-digit ID (0–7) so bytes can name them.</p>
+          <div class="chips fx" id="regs"></div>
+          <p class="msg fx">Hover or click a register</p>
+        </section>
+
+        <section class="pg">
+          <h2 class="fx">The first byte is the <span class="hl mint">opcode</span></h2>
+          <p class="hint fx">Think of the opcode as a secret action ID. The first hex digit picks the family; the second picks the variant.</p>
+          <div class="chips fx" id="ops"></div>
+          <p class="msg fx">Hover or click an instruction</p>
+        </section>
+
+        <section class="pg">
+          <h2 class="fx">How an instruction <span class="hl">encodes</span> into bytes</h2>
+          <p class="hint fx">Pick an instruction and watch the assembler pack its action, registers, and constant into hex bytes.</p>
+          <div class="row fx" id="enc-pick">
+            <button class="btn on" data-enc="irmov3">irmovl $3, %eax</button>
+            <button class="btn" data-enc="irmov4">irmovl $4, %ebx</button>
+            <button class="btn" data-enc="addl">addl %ebx, %eax</button>
+          </div>
+          <div class="enc-grid fx" id="enc-cards"></div>
+          <div class="bytes fx" id="enc-bytes"></div>
+          <div class="row fx"><button class="btn coral" id="enc-run">Watch it encode</button></div>
+          <p class="msg fx">Hover or click a byte, or press Watch it encode</p>
+        </section>
+
+        <section class="pg">
+          <h2 class="fx">Little-endian: <span class="hl coral">last byte first</span></h2>
+          <p class="hint fx">Multi-byte numbers enter RAM backwards: the smallest byte lands at the lowest address first.</p>
+          <div class="alurow fx">
+            <div class="reg surface"><small>32-bit value</small><b id="le-src"><span class="hexchunk" style="background:#141517">12</span><span class="hexchunk" style="background:#3a3c42">34</span><span class="hexchunk" style="background:#565962">56</span><span class="hexchunk" style="background:#737680">78</span></b></div>
+            <svg width="84" height="36" viewBox="0 0 100 40"><path class="wave hot" d="M2 20 C20 2 35 38 50 20 S80 2 94 20"/><path class="head" d="M86 12 L96 20 L86 28"/></svg>
+            <div class="regs" id="mem">
+              <div class="reg surface" style="--k:#737680"><small>0x100 (lowest)</small><b>--</b></div>
+              <div class="reg surface" style="--k:#565962"><small>0x101</small><b>--</b></div>
+              <div class="reg surface" style="--k:#3a3c42"><small>0x102</small><b>--</b></div>
+              <div class="reg surface" style="--k:#141517"><small>0x103 (highest)</small><b>--</b></div>
+            </div>
+          </div>
+          <div class="row fx"><button class="btn pri" id="store">Store in memory</button></div>
+          <p class="msg fx"></p>
+        </section>
+      </main>
+    </div>
+    <script src="./app.js"></script><script src="./parts.js"></script>
+  </body>
+</html>
